@@ -1,15 +1,15 @@
 import React from "react";
-import { View, FlatList, ScrollView, StyleSheet } from "react-native";
+import { View, FlatList, ScrollView, StyleSheet, Text } from "react-native";
 import StoryItem from "../components/StoryItem";
 import PostCard from "../components/PostCard";
 
 export default function HomeScreen() {
-  // Stories data
+
   const stories = [
-    { id: 1, name: "Rider", image: require("../assets/images/v.jpg"), isAdd: true },
+    { id: 1, name: "You", image: require("../assets/images/v.jpg"), isAdd: true },
     { id: 2, name: "Thabo", image: require("../assets/images/a.jpg") },
-    { id: 3, name: "Sarah", image: require("../assets/images/e.png"), isAdd: true },
-    { id: 4, name: "Neo", image: require("../assets/images/w.jpg"), isAdd: true },
+    { id: 3, name: "Sarah", image: require("../assets/images/e.png") },
+    { id: 4, name: "Neo", image: require("../assets/images/w.jpg") },
   ];
 
   // Posts data
@@ -19,46 +19,52 @@ export default function HomeScreen() {
       username: "Young Rider",
       content: "Ke hopotse hae 🔥",
       image: require("../assets/images/b.jpg"),
+      profilePic: require("../assets/images/v.jpg"),
     },
     {
       id: 2,
       username: "Neo",
-      content: "Beautiful day ☀️, with some one..",
+      content: "Beautiful day ☀️",
       image: require("../assets/images/g.png"),
+      profilePic: require("../assets/images/a.jpg"),
     },
   ];
 
   return (
     <View style={styles.container}>
-      
-      {/* STORIES SECTION */}
-      <ScrollView
-        horizontal
-        showsHorizontalScrollIndicator={false}
-        style={styles.storiesContainer}
-      >
+
+    <FlatList
+  data={posts}
+  keyExtractor={(item) => item.id.toString()}
+  showsVerticalScrollIndicator={false}
+  ListHeaderComponent={
+    <>
+      <View style={styles.header}>
+        <Text style={styles.logo}>facebook</Text>
+      </View>
+
+      <ScrollView horizontal showsHorizontalScrollIndicator={false} style={styles.storiesContainer}>
         {stories.map((story) => (
           <StoryItem
             key={story.id}
             name={story.name}
             image={story.image}
-            isAdd={story.isAdd}  
+            isAdd={story.isAdd}
           />
         ))}
       </ScrollView>
+    </>
+  }
+  renderItem={({ item }) => (
+    <PostCard
+      username={item.username}
+      content={item.content}
+      image={item.image}
+      profilePic={item.profilePic}
+    />
+  )}
+/>
 
-      {/* POSTS SECTION */}
-      <FlatList
-        data={posts}
-        keyExtractor={(item) => item.id.toString()}
-        renderItem={({ item }) => (
-          <PostCard
-            username={item.username}
-            content={item.content}
-            image={item.image}
-          />
-        )}
-      />
     </View>
   );
 }
@@ -66,9 +72,26 @@ export default function HomeScreen() {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    padding: 10,
+    backgroundColor: "#f0f2f5",
   },
+
+  header: {
+    padding: 12,
+    backgroundColor: "#fff",
+    marginHorizontal: 10,
+    marginTop: 10,
+    borderRadius: 10,
+    elevation: 3,
+  },
+
+  logo: {
+    fontSize: 24,
+    fontWeight: "bold",
+    color: "#1877f2",
+  },
+
   storiesContainer: {
-    marginBottom: 10,
+    paddingHorizontal: 10,
+    marginVertical: 10,
   },
 });

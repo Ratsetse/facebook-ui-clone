@@ -5,7 +5,9 @@ export default function NotificationsScreen() {
   const notifications = [
     { id: 1, text: "John liked your post 👍" },
     { id: 2, text: "Sarah commented on your post 💬" },
-    { id: 3, text: "Mike started following you 👤" },
+    { id: 3, text: "Bob started following you 👤" },
+    { id: 4, text: "Mike started following you 👤" },
+    { id: 5, text: "John liked your post ❤️" },
   ];
 
   return (

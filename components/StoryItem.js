@@ -6,7 +6,7 @@ export default function StoryItem({ name, image, isAdd }) {
     <View style={styles.container}>
       
       <View>
-        <Image source={{ uri: image }} style={styles.image} />
+        <Image source={image} style={styles.image} />
         
         {isAdd && (
           <View style={styles.addButton}>
